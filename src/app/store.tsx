@@ -85,11 +85,18 @@ type Saved = {
   boards: Record<string, BoardItem[]>;
 };
 
+// Built-in photos can be inlined as large data URLs; store a short token for them instead.
+const mediaEntries = Object.entries(media) as [string, string][];
+const toToken = new Map(mediaEntries.map(([k, v]) => [v, `@media/${k}`]));
+const fromToken = new Map(mediaEntries.map(([k, v]) => [`@media/${k}`, v]));
+
 function load(): Partial<Saved> {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
-    const data = JSON.parse(raw) as Partial<Saved>;
+    const data = JSON.parse(raw, (_k, v) =>
+      typeof v === "string" && fromToken.has(v) ? fromToken.get(v) : v,
+    ) as Partial<Saved>;
     return data && typeof data === "object" ? data : {};
   } catch {
     return {};
@@ -98,7 +105,12 @@ function load(): Partial<Saved> {
 
 function save(data: Saved) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data, (_k, v) =>
+        typeof v === "string" && toToken.has(v) ? toToken.get(v) : v,
+      ),
+    );
   } catch {
     /* private mode or quota — the demo still works in memory */
   }
@@ -545,7 +557,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       copyLink: (path, title = "Link copied") => {
         const url = path.startsWith("http")
           ? path
-          : `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`;
+          : `${window.location.origin}${__APP_BASE__.replace(/\/$/, "")}${path}`;
         try {
           void navigator.clipboard?.writeText(url);
         } catch {

@@ -13,7 +13,7 @@ import Projects from "@/app/pages/Projects";
 import Templates from "@/app/pages/Templates";
 
 // Vite's BASE_URL ends with "/"; the router wants it without (and "/" at the root).
-const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+const basename = __APP_BASE__.replace(/\/$/, "") || "/";
 
 export const router = createBrowserRouter(
   [
