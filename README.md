@@ -2,7 +2,7 @@
 
 A product design concept for a SaaS asset workspace for creative studios and brand teams: a marketing site plus a fully clickable product.
 
-**Live demo:** https://kkkaterrryna.github.io/chroma/
+**Live demo:** https://kkkaterrryna.github.io/chroma-app/
 
 ## What you can try
 
@@ -39,7 +39,7 @@ npm run dev
 The built site lives on the `gh-pages` branch (a single `index.html` plus `404.html` for deep links). To rebuild it:
 
 ```bash
-SINGLE_FILE=1 BASE_PATH=/chroma/ npx vite build --outDir site && cp site/index.html site/404.html
+SINGLE_FILE=1 BASE_PATH=/chroma-app/ npx vite build --outDir site && cp site/index.html site/404.html
 ```
 
 All brands, people and data in this project are fictional.
