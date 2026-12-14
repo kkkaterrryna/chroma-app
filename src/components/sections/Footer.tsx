@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Logo from "@/components/brand/Logo";
 import { Container } from "@/components/ui/primitives";
 import { useDemo } from "@/components/site/Demo";
@@ -181,7 +181,16 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col-reverse items-start justify-between gap-6 border-t border-line pt-8 md:mt-20 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-mute">
-            <span>© 2026 Chroma Labs — a product design concept</span>
+            <a
+              href="https://www.upwork.com/freelancers/~016a5a615bec2bf40e?mp_source=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-ink-3 transition-colors hover:text-ink"
+            >
+              Concept &amp; design by <span className="font-medium text-ink">Kateryna</span>
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <span>© 2026 CHROMA — product concept</span>
             <span className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-moss" /> All systems operational
             </span>

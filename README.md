@@ -42,4 +42,6 @@ The built site lives on the `gh-pages` branch (a single `index.html` plus `404.h
 SINGLE_FILE=1 BASE_PATH=/chroma-app/ npx vite build --outDir site && cp site/index.html site/404.html
 ```
 
+Concept & design by **Kateryna** — [Upwork profile](https://www.upwork.com/freelancers/~016a5a615bec2bf40e?mp_source=share).
+
 All brands, people and data in this project are fictional.

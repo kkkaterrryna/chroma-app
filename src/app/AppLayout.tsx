@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
 import {
   ArrowLeft,
+  ArrowUpRight,
   Bell,
   CheckCircle2,
   ChevronsUpDown,
@@ -451,6 +452,18 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
               >
                 Back to the website
               </MenuAction>
+              <div className="my-1 h-px bg-line" />
+              <a
+                href="https://www.upwork.com/freelancers/~016a5a615bec2bf40e?mp_source=share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12px] text-mute hover:bg-paper hover:text-ink"
+              >
+                <span className="flex-1">
+                  Concept &amp; design by <span className="font-medium text-ink">Kateryna</span>
+                </span>
+                <ArrowUpRight className="size-3.5" />
+              </a>
             </div>
           )}
         </Menu>
